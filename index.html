@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Examen de vocabulario Inglés-Español, autoevaluación con tarjetas.">
+<title>Examen de Vocabulario</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="notebook">
+
+    <header class="topbar">
+      <div class="tab">Vocabulario</div>
+      <div class="topbar-controls">
+        <label class="visually-hidden" for="selectFuente">Tipo de letra</label>
+        <select id="selectFuente" aria-label="Tipo de letra">
+          <option value="work-sans">Letra estándar</option>
+          <option value="caveat">Letra manuscrita</option>
+          <option value="mono">Letra máquina</option>
+        </select>
+        <button id="cambiarModo" class="btn btn-ghost" type="button">EN → ES</button>
+      </div>
+    </header>
+
+    <main>
+
+      <section id="pantallaJuego" class="card-stage">
+
+        <div class="meta-row">
+          <span id="contador" class="counter">1 / 60</span>
+          <div class="progress" role="progressbar" aria-label="Progreso del examen" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+          <span id="puntajeMini" class="counter counter-score">0 aciertos</span>
+        </div>
+
+        <div id="tarjeta" class="card flashcard">
+          <div id="stamp" class="stamp" aria-hidden="true"></div>
+          <p class="card-eyebrow" id="cardEyebrow">Traduce</p>
+          <h1 id="pregunta" class="word"></h1>
+
+          <form id="formRespuesta" novalidate>
+            <div id="respuestasContainer" class="answers"></div>
+            <button id="enviar" class="btn btn-primary" type="submit">Comprobar</button>
+          </form>
+
+          <div id="feedback" class="feedback" aria-live="polite"></div>
+          <button id="continuar" class="btn btn-primary" type="button" hidden>Siguiente palabra</button>
+        </div>
+
+      </section>
+
+      <section id="pantallaResultado" class="card-stage" hidden>
+        <div class="card result-card">
+          <p class="card-eyebrow">Resultado</p>
+          <p id="resultadoNumero" class="result-number">0 / 0</p>
+          <p id="resultadoMensaje" class="result-message"></p>
+          <div class="result-actions">
+            <button id="reiniciar" class="btn btn-primary" type="button">Repetir examen</button>
+            <button id="verPalabras" class="btn btn-ghost" type="button">Ver palabras de repaso</button>
+          </div>
+        </div>
+        <div id="retroalimentacion" class="feedback-list"></div>
+      </section>
+
+      <section id="pantallaRepaso" class="card-stage" hidden>
+        <div class="repaso-header">
+          <h2>Palabras de repaso</h2>
+          <button id="cerrarRepaso" class="btn btn-ghost" type="button">Volver</button>
+        </div>
+        <div id="listaRepaso" class="feedback-list repaso-grid"></div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <button id="verPalabrasFooter" class="btn btn-link" type="button">Ver todas las palabras</button>
+    </footer>
+
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
